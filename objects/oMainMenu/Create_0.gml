@@ -108,3 +108,9 @@ btns.foreach(function(e, i) {
 });
 title_w = 1;
 bopspd = {};
+if (os_get_config() == "Debug") {
+	GameData.stage_name = "ADBG";
+	GameData.on_stage = true;
+	GameData.selected_character = "A_Debug";
+	room_goto(rStagedbg);
+}

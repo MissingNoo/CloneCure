@@ -1,4 +1,4 @@
-if (GameData.is_paused) {
+if (GameData.is_paused or !instance_exists(oPlayer)) {
 	exit;
 }
 

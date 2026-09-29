@@ -22,6 +22,10 @@ st.add("idle",
 			var iw = row == 0 ? Player_Weapons : Player_Items;
 			selected = iw[pos];
 			if (!is_undefined(selected)) {
+				if (os_type == os_android) {
+					if (row != 1) ui.node_visible("Enchant_button", true);
+					ui.node_visible("Upgrade_button", true);
+				}
 				Upgrade_button.enabled = true;
 				if (row == 0 and selected.level == selected.max_level) {
 					var en_value = 50 + (50 * selected.enhacement);
@@ -33,8 +37,13 @@ st.add("idle",
 				} else {
 					Upgrade_button.text = $"UPGRADE";
 				}
+			} else {
+				if (os_type == os_android) {
+					if (row != 1) ui.node_visible("Enchant_button", false);
+					ui.node_visible("Upgrade_button", false);
+				}
 			}
-			if (input_check_released("cancel")) {
+			if (input_check_released("cancel") or device_mouse_check_button_pressed(1, mb_left)) {
 				global.events.broadcast("pause", "anvil");
 			}
 			if (input_check_released("accept") and !is_undefined(selected)) {
@@ -47,7 +56,9 @@ st.add("idle",
 );
 st.add("selected", {
 	enter: function () {
-		ui.node_visible("Enchant_button", true);
+		if (row != 1) {
+			ui.node_visible("Enchant_button", true);
+		}
 		ui.node_visible("Upgrade_button", true);
 		option = 0;
 		btns.set_selected(option);

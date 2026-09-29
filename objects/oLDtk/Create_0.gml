@@ -11,11 +11,11 @@ if (LDTK_LIVE) {
 	LDtkConfig({
 		// change this to your project directory
 		file: "/home/airgeadlamh/GameMakerProjects/LDTK/cure.ldtk",
-		level_name: "Stage1",
+		level_name: string_first_letter_upper_case(room_get_name(room)),
 	});
 } else {
 	// release config
-	LDtkConfig({file: "stages.ldtk", level_name: "Stage1"});
+	LDtkConfig({file: "stages.ldtk", level_name: string_first_letter_upper_case(room_get_name(room))});
 }
 
 LDtkMappings({

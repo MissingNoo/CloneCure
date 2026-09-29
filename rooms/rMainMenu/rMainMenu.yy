@@ -6,10 +6,10 @@
   "inheritCreationOrder":false,
   "inheritLayers":false,
   "instanceCreationOrder":[
-    {"name":"inst_175E9CE","path":"rooms/rMainMenu/rMainMenu.yy",},
-    {"name":"inst_592353FB","path":"rooms/rMainMenu/rMainMenu.yy",},
     {"name":"inst_4C6F9B49","path":"rooms/rMainMenu/rMainMenu.yy",},
+    {"name":"inst_592353FB","path":"rooms/rMainMenu/rMainMenu.yy",},
     {"name":"inst_1540445E","path":"rooms/rMainMenu/rMainMenu.yy",},
+    {"name":"inst_175E9CE","path":"rooms/rMainMenu/rMainMenu.yy",},
   ],
   "isDnd":false,
   "layers":[

@@ -5,7 +5,9 @@
     {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
   ],
   "configs":{
-    "children":[],
+    "children":[
+      {"children":[],"name":"Debug",},
+    ],
     "name":"Default",
   },
   "defaultScriptType":1,
@@ -244,7 +246,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.100.0.1149",
+    "IDEVersion":"2026.100.0.1161",
   },
   "name":"Shooter",
   "resources":[
@@ -350,6 +352,7 @@
     {"id":{"name":"Room8","path":"rooms/Room8/Room8.yy",},},
     {"id":{"name":"rShop","path":"rooms/rShop/rShop.yy",},},
     {"id":{"name":"rStage1","path":"rooms/rStage1/rStage1.yy",},},
+    {"id":{"name":"rStagedbg","path":"rooms/rStagedbg/rStagedbg.yy",},},
     {"id":{"name":"rtest","path":"rooms/rtest/rtest.yy",},},
     {"id":{"name":"__BulbAddOcclusionHard","path":"scripts/__BulbAddOcclusionHard/__BulbAddOcclusionHard.yy",},},
     {"id":{"name":"__BulbAddOcclusionSoft","path":"scripts/__BulbAddOcclusionSoft/__BulbAddOcclusionSoft.yy",},},
@@ -1731,6 +1734,7 @@
     {"roomId":{"name":"rShop","path":"rooms/rShop/rShop.yy",},},
     {"roomId":{"name":"rHoloHouse","path":"rooms/rHoloHouse/rHoloHouse.yy",},},
     {"roomId":{"name":"Room8","path":"rooms/Room8/Room8.yy",},},
+    {"roomId":{"name":"rStagedbg","path":"rooms/rStagedbg/rStagedbg.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[

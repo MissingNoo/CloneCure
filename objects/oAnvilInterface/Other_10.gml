@@ -14,7 +14,13 @@ for (var i = 0; i <= 5; i++) {
 			var color = row == 0 and oAnvilInterface.pos == p ? c_aqua : c_white;
 			draw_sprite_stretched_ext(sItemSquare, 0, _x, _y, _w, _h, color, 1);
 			var i = Player_Weapons[p];
-			if (mouse_in_area_gui(area) and st.get_current_state() == "idle") {
+			var can_select = false;
+			if (os_type != os_android) {
+				can_select = mouse_in_area_gui(area) and st.get_current_state() == "idle";
+			} else {
+				can_select = mouse_in_area_gui(area);
+			}
+			if (can_select) {
 				oAnvilInterface.pos = p;
 				row = 0;
 			}
@@ -34,7 +40,16 @@ for (var i = 0; i <= 5; i++) {
 			var color = row == 1 and oAnvilInterface.pos == p ? c_aqua : c_white;
 			draw_sprite_stretched_ext(sItemSquare, 0, _x, _y, _w, _h, color, 1);
 			var i = Player_Items[p];
-			if (mouse_in_area_gui(area) and st.get_current_state() == "idle") {
+			var can_select = false;
+			if (os_type != os_android) {
+				can_select = mouse_in_area_gui(area) and st.get_current_state() == "idle";
+			} else {
+				can_select = mouse_in_area_gui(area);
+			}
+			if (i.level == i.max_level) {
+				can_select = false;
+			}
+			if (can_select) {
 				oAnvilInterface.pos = p;
 				row = 1;
 			}
