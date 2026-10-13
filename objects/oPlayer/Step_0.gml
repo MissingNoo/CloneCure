@@ -10,22 +10,25 @@ GameData.player_pos = {x, y, depth};
 //if (keyboard_check(ord("J"))) {
 	//spawn_enemy(mouse_x, mouse_y, "shrimp");
 //}
-/*if (keyboard_check_pressed(ord("O"))) {
-	array_foreach(Player_Weapons, function (e, i) {
-		if (!is_undefined(e)) {
-			e.level = clamp(e.level+1, 0, 7);
-		}
-	})
-	//Player_Weapons[0].level++;
+if (os_get_config() == "Debug") {
+	if (keyboard_check_pressed(ord("O"))) {
+		array_foreach(Player_Weapons, function (e, i) {
+			if (!is_undefined(e)) {
+				e.level = clamp(e.level+1, 0, 7);
+			}
+		})
+		//Player_Weapons[0].level++;
+	}
+	if (keyboard_check_pressed(ord("I"))) {
+		array_foreach(Player_Weapons, function (e, i) {
+			if (!is_undefined(e)) {
+				e.level = clamp(e.level-1, 0, 7);
+			}
+		})
+		//Player_Weapons[0].level--;
+	}
 }
-if (keyboard_check_pressed(ord("I"))) {
-	array_foreach(Player_Weapons, function (e, i) {
-		if (!is_undefined(e)) {
-			e.level = clamp(e.level-1, 0, 7);
-		}
-	})
-	//Player_Weapons[0].level--;
-}*/
+
 #region Dead
 if (GameData.hp <= 0) {
 	image_alpha = 0;
@@ -80,6 +83,9 @@ array_foreach(Player_Weapons, function(e, i) /*=>*/ {
 			{wid: e, can_spawn_other: true, direction: GameData.arrow_dir}
 		);
 		var cool = e.base_cooldown[e.level];
+		if (e.enchantment == weapon_enchantments.Cooldown) {
+			cool *= 0.9;
+		}
 		var newcool = clamp(
 			round(cool / (1 + (GameData.Haste / 100))),
 			e.min_cooldown,

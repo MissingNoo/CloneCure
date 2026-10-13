@@ -24,6 +24,15 @@ if (player_have_item("Corporate_Pin")) {
 	image_xscale = image_xscale + end_multiplier;
 	image_yscale = image_yscale + end_multiplier;
 }
+switch (wid.enchantment) {
+	case weapon_enchantments.Projectile:
+		max_projectiles++;
+		break;
+	case weapon_enchantments.Size:
+		image_xscale *= 1.15;
+		image_yscale *= 1.15;
+		break;
+}
 c();
 hit_frame = 0;
 hits = wid.hits[level];

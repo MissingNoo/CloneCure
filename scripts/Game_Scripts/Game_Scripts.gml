@@ -102,11 +102,11 @@ enum weapon_type {
 enum weapon_enchantments {
     Damage,
     Size,
-    Crit,
+    Crit, //TODO
     Projectile,
 	Cooldown,
-	Knockback,
-	Hit_Rate
+	Knockback, //TODO
+	Hit_Rate //TODO
 }
 
 #region Stat upgrade constructor
@@ -188,7 +188,7 @@ function base_item(_name) constructor {
 		return self;
 	}
 	
-	static set_debug = function(val) {
+	static set_debug = function() {
 		switch (lex) {
 			case "Items":
 				GameData.debug_item = name;
@@ -265,6 +265,7 @@ function weapon(_name) : base_item(_name) constructor {
     maxdmg = [];
     type = undefined;
     can_enchant = [];
+	enchantment = 0;
 	lex = "Weapons";
 	area = [0, 1, 1, 1, 1, 1, 1, 1];
 	knockback_duration = array_create(8, 0); 
@@ -758,7 +759,7 @@ w.set_weight(3);
 w.set_create(function() {
     var len = [0, 50, 50, 50, 50, 62.5, 62.5, 62.5];
     var spd = [0, 3, 3, 3, 3, 5, 5, 5];
-    books = wid.shoots[level];
+    books = max_projectiles;
     orbit_length = len[level];
     spinning_speed = spd[level];
     orbit_place ??= 0;
@@ -787,6 +788,7 @@ w.set_enchants([
     weapon_enchantments.Crit,
     weapon_enchantments.Projectile
 ]);
+//w.set_debug();
 #endregion
 
 #region Sausage

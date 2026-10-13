@@ -46,7 +46,7 @@ for (var i = 0; i <= 5; i++) {
 			} else {
 				can_select = mouse_in_area_gui(area);
 			}
-			if (i.level == i.max_level) {
+			if (!is_undefined(i) and i.level == i.max_level) {
 				can_select = false;
 			}
 			if (can_select) {
@@ -121,8 +121,9 @@ Upgrade_button.set_function(method(self, function() {
 ui.add_element("Upgrade_button", Upgrade_button);
 Enchant_button = new button("ENCHANT");
 Enchant_button.set_function(method(self, function() {
-	show_message("enchant");
+	selected.enchantment = selected.can_enchant[irandom(array_length(selected.can_enchant) - 1)];
 	GameData.used_anvil = true;
+	global.events.broadcast("pause", "anvil");
 }));
 ui.add_element("Enchant_button", Enchant_button);
 btns.add(Upgrade_button);
