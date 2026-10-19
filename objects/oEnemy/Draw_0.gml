@@ -8,9 +8,9 @@ for (var i = 0; i < array_length(buffs); i++) {
 if (boss or miniboss) {
 	draw_healthbar(
 		(x - 13),
-		((y - sprite_get_height(sprite_index)) - 3),
+		(y + 3),
 		(x + 13),
-		((y - sprite_get_height(sprite_index)) - 6),
+		(y + 6),
 		((hp / e.hp) * 100),
 		c_red,
 		c_lime,

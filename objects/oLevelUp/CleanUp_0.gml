@@ -1,1 +1,3 @@
-dbg_view_delete(dbg);
+if (DEBUG) {
+	dbg_view_delete(dbg);
+}

@@ -1,3 +1,5 @@
+#macro DEBUG false
+#macro Debug:DEBUG true
 /// @func debug_rooms()
 /// @desc Provides control over room switching and displays room history in a neat Rooms debug overlay view.
 /// Call once at the start of the game.

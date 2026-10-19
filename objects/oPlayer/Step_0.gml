@@ -10,7 +10,7 @@ GameData.player_pos = {x, y, depth};
 //if (keyboard_check(ord("J"))) {
 	//spawn_enemy(mouse_x, mouse_y, "shrimp");
 //}
-if (os_get_config() == "Debug") {
+if (DEBUG) {
 	if (keyboard_check_pressed(ord("O"))) {
 		array_foreach(Player_Weapons, function (e, i) {
 			if (!is_undefined(e)) {

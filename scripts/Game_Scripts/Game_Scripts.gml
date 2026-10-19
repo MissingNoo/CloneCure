@@ -100,10 +100,10 @@ enum weapon_type {
 }
 
 enum weapon_enchantments {
-    Damage,
-    Size,
-    Crit, //TODO
-    Projectile,
+	Damage,
+	Size,
+	Crit, //TODO 
+	Projectile,
 	Cooldown,
 	Knockback, //TODO
 	Hit_Rate //TODO

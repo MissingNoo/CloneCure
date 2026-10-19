@@ -157,6 +157,7 @@ e.set_sprite(sDarkShrimp)
 	.set_experience(1000)
 	.set_weight(1)
 	.set_scale(1.5)
+	.set_mini_boss(true)
 	.level_of("ShrimpMiniBoss", 2);
 var e = new Enemy("DeadBeat");
 e.set_sprite(sTattleTail)
@@ -279,7 +280,8 @@ e.set_sprite(sDeadBatter)
 	.set_atk(11)
 	.set_experience(1500)
 	.set_weight(1)
-	.set_scale(1);
+	.set_mini_boss(true)
+	.set_scale(2);
 var e = new Enemy("Disgruntled Employee");
 e.set_sprite(sDisgruntledEmployee)
 	.set_hp(50)

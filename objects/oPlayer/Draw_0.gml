@@ -35,10 +35,10 @@ if (GameData.hp > 0 && GameData.hp < GameData.max_hp) {
 if (GameData.shield > 0 && GameData.hp > 0) {
 	draw_healthbar(
 		(_x - 13),
-		((_y - sprite_get_height(sprites.idle)) - 20),
+		((_y - sprite_get_height(sprites.idle)) - 3),
 		(_x + 13),
-		((_y - sprite_get_height(sprites.idle)) - 23),
-		((GameData.shield / GameData.max_shield) * 100),
+		((_y - sprite_get_height(sprites.idle)) - 3),
+		((GameData.hp / GameData.max_hp) * 100),
 		c_red,
 		c_blue,
 		c_blue,

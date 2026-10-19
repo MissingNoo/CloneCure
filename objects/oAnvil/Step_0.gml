@@ -10,7 +10,7 @@ if (place_meeting(x, y, oPlayer) && !colliding) {
 //}
 if (GameData.last_anvil == self and GameData.used_anvil) {
 	GameData.used_anvil = false;
-	uses--;
+	if !DEBUG uses--;
 }
 if (uses <= 0) {
 	instance_destroy();
